@@ -1,5 +1,8 @@
+
+/* mengatur font yang digunakan dari google fonts */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
+/* menyimpan warna utama agar bisa digunakan berulang */
 :root {
     --green: #176b35;
     --deep: #104b27;
@@ -10,10 +13,12 @@
     --ink: #29251e;
 }
 
+/* mengatur ukuran elemen agar lebih mudah dihitung */
 * {
     box-sizing: border-box;
 }
 
+/* mengatur tampilan dasar seluruh halaman */
 body {
     margin: 0;
     background: #f8f5e9;
@@ -21,11 +26,13 @@ body {
     font-family: 'Nunito', sans-serif;
 }
 
+/* membungkus seluruh bagian aplikasi */
 .app-shell {
     min-height: 100vh;
     display: flex;
 }
 
+/* mengatur tampilan sidebar di sebelah kiri */
 .sidebar {
     width: 245px;
     background: linear-gradient(160deg, #155b2d, #0d3f20);
@@ -38,6 +45,7 @@ body {
     z-index: 20;
 }
 
+/* mengatur nama dan logo pada sidebar */
 .brand {
     text-align: center;
     padding-bottom: 22px;
@@ -47,6 +55,7 @@ body {
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
+/* mengatur ukuran dan posisi logo sidebar */
 .brand img {
     width: 112px;
     height: 112px;
@@ -55,11 +64,13 @@ body {
     margin: 0 auto 8px;
 }
 
+/* mengatur susunan menu navigasi sidebar */
 .sidebar nav {
     display: grid;
     gap: 7px;
 }
 
+/* mengatur tampilan link navigasi */
 .sidebar nav a,
 .sidebar-bottom a {
     color: #fff;
@@ -69,21 +80,25 @@ body {
     font-weight: 800;
 }
 
+/* mengubah warna menu saat diarahkan atau sedang aktif */
 .sidebar nav a:hover,
 .sidebar nav a.active {
     background: var(--yellow);
     color: var(--deep);
 }
 
+/* mengatur lebar ikon pada menu navigasi */
 .sidebar nav i,
 .sidebar-bottom i {
     width: 25px;
 }
 
+/* menempatkan menu bagian bawah di dasar sidebar */
 .sidebar-bottom {
     margin-top: auto;
 }
 
+/* mengatur area utama di sebelah sidebar */
 .main-area {
     margin-left: 245px;
     width: calc(100% - 245px);
@@ -92,6 +107,7 @@ body {
     flex-direction: column;
 }
 
+/* mengatur bagian atas halaman */
 .topbar {
     height: 82px;
     background: #fffdf6;
@@ -105,28 +121,33 @@ body {
     z-index: 10;
 }
 
+/* mengatur posisi logo dan nama warung di topbar */
 .top-brand {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* mengatur ukuran logo pada topbar */
 .top-brand img {
     width: 52px;
     height: 52px;
     object-fit: contain;
 }
 
+/* mengatur nama warung pada topbar */
 .top-brand strong {
     display: block;
     color: var(--deep);
     font-size: 19px;
 }
 
+/* mengatur teks kecil di bawah nama warung */
 .top-brand small {
     color: #806b43;
 }
 
+/* mengatur tampilan informasi pengguna yang login */
 .user-chip {
     background: #edf5df;
     padding: 10px 15px;
@@ -137,11 +158,13 @@ body {
     font-weight: 800;
 }
 
+/* mengatur jarak isi halaman */
 .content {
     padding: 25px;
     flex: 1;
 }
 
+/* mengatur tampilan footer halaman */
 .footer {
     background: var(--deep);
     color: white;
@@ -150,11 +173,13 @@ body {
     font-weight: 800;
 }
 
+/* mengatur warna dan jarak teks tambahan pada footer */
 .footer span {
     color: var(--yellow);
     margin-left: 10px;
 }
 
+/* mengatur posisi judul dan tombol pada bagian heading */
 .page-heading {
     display: flex;
     justify-content: space-between;
@@ -163,6 +188,7 @@ body {
     margin-bottom: 20px;
 }
 
+/* mengatur tampilan judul halaman */
 .page-heading h1 {
     font-size: 25px;
     font-weight: 900;
@@ -170,10 +196,12 @@ body {
     margin: 0;
 }
 
+/* mengatur warna teks yang tidak terlalu menonjol */
 .muted {
     color: #81775f;
 }
 
+/* mengatur tampilan bagian banner utama */
 .hero {
     background:
         linear-gradient(100deg, #174f28b0, #174f2850),
@@ -186,11 +214,13 @@ body {
     min-height: 200px;
 }
 
+/* mengatur judul pada banner utama */
 .hero h2 {
     font-weight: 900;
     font-size: 30px;
 }
 
+/* mengatur tampilan kartu statistik, panel, dan form */
 .stat-card,
 .panel,
 .form-card {
@@ -201,17 +231,20 @@ body {
     box-shadow: 0 4px 16px #44330d0c;
 }
 
+/* mengatur angka pada kartu statistik */
 .stat-card .num {
     font-size: 27px;
     font-weight: 900;
     color: var(--green);
 }
 
+/* mengatur ikon pada kartu statistik */
 .stat-card i {
     font-size: 24px;
     color: #a6bf75;
 }
 
+/* mengatur tampilan tombol utama berwarna hijau */
 .btn-green {
     background: var(--green);
     color: white;
@@ -221,11 +254,13 @@ body {
     padding: 10px 16px;
 }
 
+/* mengubah warna tombol hijau saat diarahkan */
 .btn-green:hover {
     background: var(--deep);
     color: white;
 }
 
+/* mengatur tampilan tombol dengan warna lembut */
 .btn-soft {
     background: #edf5df;
     color: var(--deep);
@@ -234,16 +269,19 @@ body {
     font-weight: 800;
 }
 
+/* mengatur tampilan judul kolom pada tabel */
 .table thead th {
     background: #edf5df;
     color: var(--deep);
     white-space: nowrap;
 }
 
+/* mengatur posisi isi sel tabel agar berada di tengah */
 .table td {
     vertical-align: middle;
 }
 
+/* mengatur ukuran dan tampilan foto menu */
 .menu-photo {
     width: 100%;
     height: 220px;
@@ -252,6 +290,7 @@ body {
     background: #f4f0e5;
 }
 
+/* mengatur tampilan kartu menu */
 .menu-card {
     height: 100%;
     border: 1px solid #eee5d1;
@@ -262,27 +301,32 @@ body {
     box-shadow: 0 3px 10px #3324000b;
 }
 
+/* memberikan efek saat kartu menu diarahkan */
 .menu-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 20px #33240020;
 }
 
+/* mengatur jarak isi dalam kartu menu */
 .menu-card-body {
     padding: 13px;
 }
 
+/* mengatur judul nama menu */
 .menu-card h3 {
     font-size: 15px;
     font-weight: 900;
     min-height: 38px;
 }
 
+/* mengatur tampilan harga menu */
 .price {
     font-size: 17px;
     color: var(--green);
     font-weight: 900;
 }
 
+/* mengatur susunan tombol kategori menu */
 .category-pills {
     display: flex;
     gap: 8px;
@@ -290,6 +334,7 @@ body {
     margin-bottom: 18px;
 }
 
+/* mengatur tampilan tombol kategori */
 .category-pills a {
     padding: 8px 15px;
     background: #f5ecd6;
@@ -299,11 +344,13 @@ body {
     font-weight: 800;
 }
 
+/* membedakan kategori yang sedang dipilih */
 .category-pills a.active {
     background: var(--green);
     color: white;
 }
 
+/* mengatur tampilan label status menu tersedia */
 .status-pill {
     font-size: 12px;
     border-radius: 20px;
@@ -313,16 +360,19 @@ body {
     font-weight: 900;
 }
 
+/* mengatur tampilan label status menu tidak tersedia */
 .status-off {
     background: #fde7e3;
     color: #a52c23;
 }
 
+/* mengatur tampilan label pada form */
 .form-label {
     font-weight: 800;
     color: #55472d;
 }
 
+/* mengatur tampilan kolom input dan pilihan pada form */
 .form-control,
 .form-select {
     border-radius: 10px;
@@ -330,28 +380,33 @@ body {
     border-color: #e5dcc7;
 }
 
+/* membuat panel keranjang tetap terlihat saat halaman digulir */
 .cart-panel {
     position: sticky;
     top: 100px;
 }
 
+/* mengatur tampilan setiap baris menu dalam keranjang */
 .cart-line {
     border-bottom: 1px solid #eee7d8;
     padding: 10px 0;
 }
 
+/* mengatur tampilan total harga keranjang */
 .cart-total {
     font-size: 22px;
     font-weight: 900;
     color: var(--green);
 }
 
+/* mengatur tampilan saat belum ada data */
 .empty {
     text-align: center;
     padding: 35px 10px;
     color: #958d7a;
 }
 
+/* mengatur tampilan nota transaksi */
 .receipt {
     max-width: 420px;
     margin: auto;
@@ -360,6 +415,7 @@ body {
     border: 1px dashed #aaa;
 }
 
+/* mengatur ukuran dan posisi logo pada nota */
 .receipt-logo {
     width: 90px;
     height: 90px;
@@ -368,6 +424,7 @@ body {
     margin: auto;
 }
 
+/* mengatur tampilan pratinjau gambar sebelum diunggah */
 .image-preview {
     width: 100%;
     max-height: 220px;
@@ -376,111 +433,135 @@ body {
     border-radius: 12px;
 }
 
+/* mengatur warna teks pada tombol pagination */
 .pagination .page-link {
     color: var(--green);
 }
 
+/* mengatur warna tombol halaman pagination yang aktif */
 .pagination .active .page-link {
     background: var(--green);
     border-color: var(--green);
 }
 
-/* Tampilan tablet dan layar kecil */
+/* mengatur tampilan tablet dan layar kecil */
 @media (max-width: 991px) {
+    /* menyembunyikan sidebar di luar layar */
     .sidebar {
         transform: translateX(-100%);
         transition: .25s;
     }
 
+    /* menampilkan sidebar saat class open ditambahkan */
     .sidebar.open {
         transform: translateX(0);
     }
 
+    /* membuat area utama menggunakan seluruh lebar layar */
     .main-area {
         margin-left: 0;
         width: 100%;
     }
 
+    /* mengurangi jarak isi halaman */
     .content {
         padding: 18px;
     }
 
+    /* menyesuaikan jarak topbar */
     .topbar {
         padding: 10px 15px;
     }
 
+    /* mengecilkan nama warung pada topbar */
     .top-brand strong {
         font-size: 15px;
     }
 
+    /* mengecilkan teks tambahan pada topbar */
     .top-brand small {
         font-size: 11px;
     }
 
+    /* menghilangkan posisi sticky pada panel keranjang */
     .cart-panel {
         position: static;
     }
 }
 
-/* Tampilan HP */
+/* mengatur tampilan khusus layar hp */
 @media (max-width: 575px) {
+    /* mengecilkan logo pada topbar */
     .top-brand img {
         width: 40px;
         height: 40px;
     }
 
+    /* mengecilkan tampilan informasi pengguna */
     .user-chip {
         padding: 8px 10px;
         font-size: 12px;
     }
 
+    /* mengurangi jarak isi halaman */
     .content {
         padding: 13px;
     }
 
+    /* menyusun judul halaman secara vertikal */
     .page-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
+    /* mengecilkan judul halaman */
     .page-heading h1 {
         font-size: 22px;
     }
 
+    /* menyesuaikan ukuran dan jarak banner */
     .hero {
         padding: 22px;
         min-height: 120px;
     }
 
+    /* mengecilkan judul banner */
     .hero h2 {
         font-size: 23px;
     }
 
+    /* mengecilkan tinggi foto menu */
     .menu-photo {
         height: 125px;
     }
 
+    /* mengurangi jarak isi kartu menu */
     .menu-card-body {
         padding: 10px;
     }
 
+    /* mengecilkan nama menu */
     .menu-card h3 {
         font-size: 13px;
     }
 
+    /* mengecilkan tulisan harga */
     .price {
         font-size: 15px;
     }
 
+    /* mengecilkan tulisan footer */
     .footer {
         font-size: 12px;
     }
 
+    /* memindahkan teks tambahan footer ke baris baru */
     .footer span {
         display: block;
         margin: 3px 0 0;
     }
 
+    /* mengecilkan tulisan tabel */
     .table-responsive {
         font-size: 13px;
     }

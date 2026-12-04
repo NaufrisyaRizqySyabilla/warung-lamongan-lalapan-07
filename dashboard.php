@@ -1,32 +1,36 @@
+
 <?php
 
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 
+// cek apakah pengguna sudah login
 require_login();
 
+// mengatur judul halaman
 $pageTitle = 'Dashboard';
 
-// Menghitung jumlah menu
+// menghitung jumlah menu
 $menuCount = (int) $pdo->query("
     SELECT COUNT(*)
     FROM menu
 ")->fetchColumn();
 
-// Menghitung total transaksi
+// menghitung total transaksi
 $transCount = (int) $pdo->query("
     SELECT COUNT(*)
     FROM transaksi
 ")->fetchColumn();
 
-// Menghitung pemasukan hari ini
+// menghitung pemasukan hari ini
 $today = (float) $pdo->query("
     SELECT COALESCE(SUM(total_harga), 0)
     FROM transaksi
     WHERE DATE(tanggal_transaksi) = CURDATE()
 ")->fetchColumn();
 
-// Mengambil 5 transaksi terbaru
+// mengambil 5 transaksi terbaru
 $latest = $pdo->query("
     SELECT
         t.*,
@@ -37,10 +41,12 @@ $latest = $pdo->query("
     LIMIT 5
 ")->fetchAll();
 
+// memanggil bagian header
 require __DIR__ . '/includes/header.php';
 
 ?>
 
+<!-- menampilkan ucapan selamat datang -->
 <div class="hero">
 
     <h2>
@@ -48,11 +54,12 @@ require __DIR__ . '/includes/header.php';
     </h2>
 
     <p class="mb-0">
-        Nikmat, lezat, dan bikin kenyang.
+        Nikmat, Lezat, dan Bikin kenyang.
     </p>
 
 </div>
 
+<!-- menampilkan judul dashboard dan tombol buat pesanan -->
 <div class="page-heading">
 
     <div>
@@ -72,6 +79,7 @@ require __DIR__ . '/includes/header.php';
 
 </div>
 
+<!-- menampilkan ringkasan jumlah menu dan transaksi -->
 <div class="row g-3 mb-4">
 
     <div class="col-6 col-lg-4">
@@ -130,6 +138,7 @@ require __DIR__ . '/includes/header.php';
 
 </div>
 
+<!-- menampilkan daftar 5 transaksi terbaru -->
 <div class="panel">
 
     <h5 class="fw-bold text-success">
@@ -152,6 +161,7 @@ require __DIR__ . '/includes/header.php';
 
             <tbody>
 
+                <!-- menampilkan setiap transaksi terbaru -->
                 <?php foreach ($latest as $r): ?>
 
                     <tr>
@@ -173,6 +183,7 @@ require __DIR__ . '/includes/header.php';
                         </td>
 
                         <td>
+                            <!-- tombol untuk melihat detail transaksi -->
                             <a href="transaksi/detail.php?id=<?= $r['id_transaksi'] ?>">
                                 Detail
                             </a>
@@ -182,6 +193,7 @@ require __DIR__ . '/includes/header.php';
 
                 <?php endforeach; ?>
 
+                <!-- menampilkan pesan jika belum ada transaksi -->
                 <?php if (!$latest): ?>
 
                     <tr>
@@ -200,4 +212,5 @@ require __DIR__ . '/includes/header.php';
 
 </div>
 
+<!-- memanggil bagian footer -->
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -1,8 +1,11 @@
+
 <?php
 
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+// cek apakah pengguna sudah login
 require_login();
 
 // mengambil ID transaksi
@@ -22,6 +25,7 @@ $st->execute([$id]);
 
 $t = $st->fetch();
 
+// menghentikan proses jika transaksi tidak ditemukan
 if (!$t) {
     exit('Transaksi tidak ditemukan');
 }
@@ -49,8 +53,10 @@ $items = $d->fetchAll();
 
     <meta charset="utf-8">
 
+    <!-- menampilkan kode transaksi pada judul tab -->
     <title>Nota <?= e($t['kode_transaksi']) ?></title>
 
+    <!-- mengatur tampilan nota -->
     <style>
         body {
             font: 14px Arial;
@@ -75,7 +81,7 @@ $items = $d->fetchAll();
             margin: 10px 0;
         }
 
-        /* Informasi transaksi */
+        /* mengatur tampilan informasi transaksi */
         .info {
             text-align: left;
             font-size: 14px;
@@ -87,7 +93,7 @@ $items = $d->fetchAll();
             margin-bottom: 2px;
         }
 
-        /* Tabel menu */
+        /* mengatur tampilan tabel menu */
         table {
             width: 100%;
             font-size: 13px;
@@ -107,6 +113,7 @@ $items = $d->fetchAll();
             text-align: right;
         }
 
+        /* menyembunyikan tombol saat nota dicetak */
         @media print {
             button {
                 display: none;
@@ -118,13 +125,16 @@ $items = $d->fetchAll();
 
 <body>
 
+    <!-- bagian utama nota -->
     <div class="receipt center">
 
+        <!-- menampilkan logo warung -->
         <img
             class="logo"
             src="../assets/img/logo.png"
         >
 
+        <!-- menampilkan nama dan slogan warung -->
         <h3>Warung Lamongan Lalapan 07</h3>
 
         <small>
@@ -133,6 +143,7 @@ $items = $d->fetchAll();
 
         <div class="line"></div>
 
+        <!-- menampilkan informasi transaksi -->
         <div class="info">
 
             <div class="info-row">
@@ -159,6 +170,7 @@ $items = $d->fetchAll();
                 <span><?= e($t['jenis_pesanan']) ?></span>
             </div>
 
+            <!-- menampilkan nomor meja atau nama pelanggan -->
             <div class="info-row">
 
                 <?php if ($t['nomor_meja']): ?>
@@ -181,6 +193,7 @@ $items = $d->fetchAll();
 
         <div class="line"></div>
 
+        <!-- menampilkan daftar menu yang dipesan -->
         <table>
 
             <?php foreach ($items as $x): ?>
@@ -198,6 +211,7 @@ $items = $d->fetchAll();
                     </td>
                 </tr>
 
+                <!-- menampilkan jumlah, harga, dan subtotal menu -->
                 <tr>
 
                     <td>
@@ -218,6 +232,7 @@ $items = $d->fetchAll();
 
         <div class="line"></div>
 
+        <!-- menampilkan total dan informasi pembayaran -->
         <table>
 
             <tr>
@@ -260,9 +275,11 @@ $items = $d->fetchAll();
 
         <div class="line"></div>
 
+        <!-- menampilkan ucapan terima kasih -->
         Terima kasih telah berkunjung!
 
         <p>
+            <!-- tombol untuk mencetak nota -->
             <button onclick="window.print()">
                 Cetak Nota
             </button>
@@ -270,6 +287,7 @@ $items = $d->fetchAll();
 
     </div>
 
+    <!-- menjalankan cetak nota secara otomatis saat halaman dibuka -->
     <script>
         window.onload = () => window.print();
     </script>

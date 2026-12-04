@@ -1,46 +1,63 @@
+
 <?php
 
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+// cek apakah pengguna sudah login
 require_login();
 
+// menyiapkan pesan error
 $error = '';
 
+// mengecek apakah form dikirim menggunakan method post
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // mengambil dan menghapus spasi di awal dan akhir nama kategori
     $n = trim($_POST['nama_kategori'] ?? '');
 
+    // mengecek apakah nama kategori tidak kosong
     if ($n !== '') {
         try {
+
+            // menyiapkan perintah untuk menambahkan kategori
             $st = $pdo->prepare(
                 "INSERT INTO kategori(nama_kategori) VALUES(?)"
             );
 
+            // menyimpan nama kategori ke database
             $st->execute([$n]);
 
         } catch (Throwable $e) {
+
+            // menampilkan pesan jika kategori gagal disimpan
             $error = 'Kategori sudah ada atau tidak dapat disimpan.';
         }
     }
 }
 
-// Hapus kategori
+// menghapus kategori
 if (isset($_GET['hapus'])) {
 
     try {
+
+        // menyiapkan perintah untuk menghapus kategori berdasarkan id
         $st = $pdo->prepare(
             "DELETE FROM kategori WHERE id_kategori = ?"
         );
 
+        // menjalankan perintah hapus kategori
         $st->execute([(int) $_GET['hapus']]);
 
     } catch (Throwable $e) {
+
+        // menampilkan pesan jika kategori masih digunakan oleh menu
         $error = 'Kategori masih digunakan oleh menu.';
     }
 }
 
-// Mengambil daftar kategori dan jumlah menu
+// mengambil daftar kategori dan menghitung jumlah menu
 $rows = $pdo->query("
     SELECT
         k.*,
@@ -51,16 +68,20 @@ $rows = $pdo->query("
     ORDER BY k.nama_kategori
 ")->fetchAll();
 
+// judul halaman
 $pageTitle = 'Kategori';
 
+// memanggil bagian header
 require __DIR__ . '/../includes/header.php';
 
 ?>
 
+<!-- judul halaman kategori -->
 <div class="page-heading">
     <h1>Kategori Menu</h1>
 </div>
 
+<!-- menampilkan pesan error jika ada -->
 <?php if ($error): ?>
 
     <div class="alert alert-warning">
@@ -71,7 +92,7 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="row g-3">
 
-    <!-- Form Tambah Kategori -->
+    <!-- form untuk menambahkan kategori -->
     <div class="col-md-5">
 
         <div class="form-card">
@@ -82,6 +103,7 @@ require __DIR__ . '/../includes/header.php';
 
             <form method="post">
 
+                <!-- input nama kategori -->
                 <input
                     class="form-control mb-3"
                     name="nama_kategori"
@@ -89,6 +111,7 @@ require __DIR__ . '/../includes/header.php';
                     required
                 >
 
+                <!-- tombol menyimpan kategori -->
                 <button class="btn-green">
                     Simpan
                 </button>
@@ -99,7 +122,7 @@ require __DIR__ . '/../includes/header.php';
 
     </div>
 
-    <!-- Daftar Kategori -->
+    <!-- menampilkan daftar kategori -->
     <div class="col-md-7">
 
         <div class="panel">
@@ -108,6 +131,7 @@ require __DIR__ . '/../includes/header.php';
 
                 <table class="table">
 
+                    <!-- judul kolom tabel -->
                     <thead>
                         <tr>
                             <th>Kategori</th>
@@ -118,18 +142,22 @@ require __DIR__ . '/../includes/header.php';
 
                     <tbody>
 
+                        <!-- mengulang data setiap kategori -->
                         <?php foreach ($rows as $r): ?>
 
                             <tr>
 
+                                <!-- menampilkan nama kategori -->
                                 <td>
                                     <?= e($r['nama_kategori']) ?>
                                 </td>
 
+                                <!-- menampilkan jumlah menu dalam kategori -->
                                 <td>
                                     <?= $r['jumlah'] ?>
                                 </td>
 
+                                <!-- tombol untuk menghapus kategori -->
                                 <td>
                                     <a
                                         class="btn btn-sm btn-outline-danger"
@@ -156,4 +184,7 @@ require __DIR__ . '/../includes/header.php';
 
 </div>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php
+// memanggil bagian footer
+require __DIR__ . '/../includes/footer.php';
+?>

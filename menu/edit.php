@@ -1,16 +1,19 @@
 <?php
 
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+// mengecek apakah pengguna sudah login
 require_login();
 
+// memanggil fungsi untuk menyimpan data menu
 require_once __DIR__ . '/form.php';
 
-// Mengambil ID menu
+// mengambil id menu dari url
 $id = (int) ($_GET['id'] ?? 0);
 
-// Mengambil data menu
+// mengambil data menu berdasarkan id
 $st = $pdo->prepare(
     "SELECT * FROM menu WHERE id_menu = ?"
 );
@@ -18,26 +21,30 @@ $st = $pdo->prepare(
 $st->execute([$id]);
 $m = $st->fetch();
 
+// kembali ke halaman menu jika data tidak ditemukan
 if (!$m) {
     redirect('menu/index.php');
 }
 
-// Mengambil daftar kategori
+// mengambil daftar kategori dari database
 $cats = $pdo->query("
     SELECT *
     FROM kategori
     ORDER BY nama_kategori
 ")->fetchAll();
 
+// menyiapkan variabel untuk pesan error
 $error = '';
 
-// Proses edit menu
+// memeriksa apakah form dikirim menggunakan metode post
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
 
+        // menyimpan data menu yang sudah diedit
         [$n, $k, $h, $s, $g] = save_menu($pdo, $m);
 
+        // menyiapkan query untuk memperbarui data menu
         $up = $pdo->prepare("
             UPDATE menu
             SET
@@ -49,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             WHERE id_menu = ?
         ");
 
+        // menjalankan query dengan data menu yang baru
         $up->execute([
             $n,
             $k,
@@ -58,21 +66,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id
         ]);
 
+        // kembali ke halaman daftar menu setelah berhasil
         redirect('menu/index.php');
 
     } catch (Throwable $e) {
 
+        // menyimpan pesan error jika proses edit gagal
         $error = $e->getMessage();
 
     }
 }
 
+// menentukan judul halaman
 $pageTitle = 'Edit Menu';
 
+// memanggil tampilan header
 require __DIR__ . '/../includes/header.php';
 
 ?>
 
+<!-- menampilkan judul halaman dan tombol kembali -->
 <div class="page-heading">
 
     <h1>Edit Menu</h1>
@@ -83,6 +96,7 @@ require __DIR__ . '/../includes/header.php';
 
 </div>
 
+<!-- menampilkan pesan error jika terjadi kesalahan -->
 <?php if ($error): ?>
 
     <div class="alert alert-danger">
@@ -91,10 +105,12 @@ require __DIR__ . '/../includes/header.php';
 
 <?php endif; ?>
 
+<!-- menampilkan form untuk mengedit menu -->
 <div class="form-card">
 
     <form method="post" enctype="multipart/form-data">
 
+        <!-- input untuk mengubah nama menu -->
         <label class="form-label">
             Nama Menu
         </label>
@@ -106,6 +122,7 @@ require __DIR__ . '/../includes/header.php';
             required
         >
 
+        <!-- pilihan kategori menu -->
         <label class="form-label">
             Kategori
         </label>
@@ -115,6 +132,7 @@ require __DIR__ . '/../includes/header.php';
             name="id_kategori"
         >
 
+            <!-- menampilkan semua kategori dari database -->
             <?php foreach ($cats as $c): ?>
 
                 <option
@@ -128,6 +146,7 @@ require __DIR__ . '/../includes/header.php';
 
         </select>
 
+        <!-- input untuk mengubah harga menu -->
         <label class="form-label">
             Harga
         </label>
@@ -140,6 +159,7 @@ require __DIR__ . '/../includes/header.php';
             required
         >
 
+        <!-- menampilkan foto menu yang sedang digunakan -->
         <label class="form-label">
             Foto Saat Ini
         </label>
@@ -149,6 +169,7 @@ require __DIR__ . '/../includes/header.php';
             src="../<?= e($m['gambar_menu'] ?: 'assets/img/logo.png') ?>"
         >
 
+        <!-- input untuk mengunggah foto menu baru -->
         <input
             type="file"
             class="form-control mb-3"
@@ -156,6 +177,7 @@ require __DIR__ . '/../includes/header.php';
             accept=".jpg,.jpeg,.png,.webp"
         >
 
+        <!-- pilihan status ketersediaan menu -->
         <label class="form-label">
             Status
         </label>
@@ -165,6 +187,7 @@ require __DIR__ . '/../includes/header.php';
             name="status_menu"
         >
 
+            <!-- memilih status tersedia -->
             <option
                 value="Tersedia"
                 <?= $m['status_menu'] === 'Tersedia' ? 'selected' : '' ?>
@@ -172,6 +195,7 @@ require __DIR__ . '/../includes/header.php';
                 Tersedia
             </option>
 
+            <!-- memilih status tidak tersedia atau habis -->
             <option
                 value="Tidak Tersedia"
                 <?= $m['status_menu'] !== 'Tersedia' ? 'selected' : '' ?>
@@ -181,6 +205,7 @@ require __DIR__ . '/../includes/header.php';
 
         </select>
 
+        <!-- tombol untuk menyimpan perubahan menu -->
         <button class="btn-green">
             Simpan Perubahan
         </button>
@@ -189,4 +214,7 @@ require __DIR__ . '/../includes/header.php';
 
 </div>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php
+// memanggil tampilan footer
+require __DIR__ . '/../includes/footer.php';
+?>

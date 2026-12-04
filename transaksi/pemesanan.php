@@ -1,10 +1,13 @@
 
 <?php
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+// cek apakah pengguna sudah login
 require_login();
 
+// judul halaman
 $pageTitle = 'Pemesanan';
 
 // mengambil semua kategori
@@ -16,7 +19,7 @@ $cats = $pdo->query("
 // mengambil kategori yang dipilih
 $cat = (int)($_GET['kategori'] ?? 0);
 
-// mengambil menu berdasarkan kategori dan menu habis tetap di tampilkan
+// mengambil menu berdasarkan kategori dan menu habis tetap ditampilkan
 $st = $pdo->prepare("
     SELECT * FROM menu
     WHERE (? = 0 OR id_kategori = ?)
@@ -26,9 +29,11 @@ $st = $pdo->prepare("
 $st->execute([$cat, $cat]);
 $menus = $st->fetchAll();
 
+// memanggil bagian header
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<!-- judul halaman pemesanan -->
 <div class="page-heading">
     <div>
         <h1>Pemesanan</h1>
@@ -42,7 +47,7 @@ require __DIR__ . '/../includes/header.php';
 
     <section class="col-lg-8">
 
-        <!-- Kategori Menu -->
+        <!-- menampilkan pilihan kategori menu -->
         <div class="category-pills">
 
             <a
@@ -65,7 +70,7 @@ require __DIR__ . '/../includes/header.php';
 
         </div>
 
-        <!-- Daftar Menu -->
+        <!-- menampilkan daftar menu -->
         <div class="row row-cols-2 row-cols-md-3 g-3">
 
             <?php if (count($menus) > 0): ?>
@@ -92,6 +97,7 @@ require __DIR__ . '/../includes/header.php';
                                     <?= rupiah($m['harga']) ?>
                                 </div>
 
+                                <!-- mengecek apakah menu tersedia -->
                                 <?php if ($m['status_menu'] !== 'Tersedia'): ?>
 
                                     <span class="status-pill status-off">
@@ -100,6 +106,7 @@ require __DIR__ . '/../includes/header.php';
 
                                 <?php else: ?>
 
+                                    <!-- tombol untuk menambahkan menu ke keranjang -->
                                     <button
                                         type="button"
                                         class="btn-green w-100 mt-2 add-to-cart"
@@ -123,6 +130,7 @@ require __DIR__ . '/../includes/header.php';
 
             <?php else: ?>
 
+                <!-- pesan jika kategori belum memiliki menu -->
                 <div class="col-12">
                     <div class="alert alert-light text-center">
                         Belum ada menu pada kategori ini.
@@ -135,7 +143,7 @@ require __DIR__ . '/../includes/header.php';
 
     </section>
 
-    <!-- Keranjang Pesanan -->
+    <!-- bagian keranjang pesanan -->
     <aside class="col-lg-4">
 
         <div class="panel cart-panel">
@@ -145,6 +153,7 @@ require __DIR__ . '/../includes/header.php';
                 Keranjang Pesanan
             </h5>
 
+            <!-- tempat menampilkan menu yang dipilih -->
             <div id="cartItems" class="empty">
                 Belum ada pesanan.<br>
                 Pilih menu terlebih dahulu.
@@ -152,18 +161,21 @@ require __DIR__ . '/../includes/header.php';
 
             <hr>
 
+            <!-- form untuk mengirim pesanan ke halaman pembayaran -->
             <form
                 action="bayar.php"
                 method="post"
                 id="orderForm"
             >
 
+                <!-- menyimpan data keranjang dalam bentuk json -->
                 <input
                     type="hidden"
                     name="cart_json"
                     id="cartJson"
                 >
 
+                <!-- memilih jenis pesanan -->
                 <div class="mb-2 fw-bold">
                     Jenis Pesanan
                 </div>
@@ -187,6 +199,7 @@ require __DIR__ . '/../includes/header.php';
                     Bungkus (Take Away)
                 </label>
 
+                <!-- input nomor meja untuk pesanan makan di tempat -->
                 <div class="field-meja mb-2">
 
                     <label class="form-label">
@@ -202,6 +215,7 @@ require __DIR__ . '/../includes/header.php';
 
                 </div>
 
+                <!-- input nama pelanggan untuk pesanan bungkus -->
                 <div class="field-pelanggan mb-2" hidden>
 
                     <label class="form-label">
@@ -216,6 +230,7 @@ require __DIR__ . '/../includes/header.php';
 
                 </div>
 
+                <!-- menampilkan total harga pesanan -->
                 <div class="cart-total d-flex justify-content-between my-3">
 
                     <span>Total</span>
@@ -226,6 +241,7 @@ require __DIR__ . '/../includes/header.php';
 
                 </div>
 
+                <!-- tombol menuju pembayaran -->
                 <button
                     type="submit"
                     class="btn-green w-100"
@@ -245,18 +261,20 @@ require __DIR__ . '/../includes/header.php';
 
 <script>
 
-
-// MENYIMPAN DAN MEMANGGIL KERANJANG
+// menyimpan dan memanggil keranjang
 const CART_KEY = 'lalapan07_cart';
+const ORDER_KEY = 'lalapan07_order_info';
 
-// cek apakah halaman dibuka setelah transaksi berhasil
+// mengecek apakah halaman dibuka setelah transaksi berhasil
 const params = new URLSearchParams(window.location.search);
 
 if (params.get('clear_cart') === '1') {
 
+    // menghapus keranjang dari localstorage
     localStorage.removeItem(CART_KEY);
+    localStorage.removeItem(ORDER_KEY);
 
-    // membersihkan parameter dari URL
+    // membersihkan parameter dari url
     window.history.replaceState(
         {},
         document.title,
@@ -265,6 +283,7 @@ if (params.get('clear_cart') === '1') {
 
 }
 
+// mengambil data keranjang yang tersimpan
 let cart = {};
 
 try {
@@ -273,6 +292,7 @@ try {
         localStorage.getItem(CART_KEY) || '{}'
     );
 
+    // memastikan data keranjang berbentuk objek
     if (
         !cart ||
         typeof cart !== 'object' ||
@@ -283,14 +303,15 @@ try {
 
 } catch (error) {
 
+    // mengosongkan keranjang jika data tidak bisa dibaca
     cart = {};
 
 }
 
-// format harga
+// mengubah angka menjadi format rupiah
 const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
 
-// menyimpan keranjang
+// menyimpan data keranjang ke localstorage
 function saveCart() {
 
     localStorage.setItem(
@@ -300,17 +321,20 @@ function saveCart() {
 
 }
 
-// MENAMPILKAN KERANJANG
+// menampilkan isi keranjang
 function render() {
 
     let box = document.getElementById('cartItems');
     let total = 0;
     let html = '';
 
+    // mengulang semua menu yang ada di keranjang
     Object.values(cart).forEach(x => {
 
+        // menghitung total harga setiap menu
         total += Number(x.price) * Number(x.qty);
 
+        // membuat tampilan setiap menu di keranjang
         html += `
             <div class="cart-line">
 
@@ -318,6 +342,7 @@ function render() {
 
                     <strong>${x.name}</strong>
 
+                    <!-- tombol menghapus menu -->
                     <button
                         type="button"
                         class="btn btn-sm text-danger"
@@ -329,6 +354,7 @@ function render() {
                 </div>
 
                 ${
+                    // menampilkan pilihan varian untuk menu ayam tertentu
                     [
                         'Paket Ayam Bakar Serundeng',
                         'Paket Pecel Ayam Serundeng'
@@ -373,6 +399,7 @@ function render() {
 
                     <div>
 
+                        <!-- tombol mengurangi jumlah menu -->
                         <button
                             type="button"
                             class="btn btn-sm btn-light"
@@ -383,6 +410,7 @@ function render() {
 
                         ${x.qty}
 
+                        <!-- tombol menambah jumlah menu -->
                         <button
                             type="button"
                             class="btn btn-sm btn-light"
@@ -405,7 +433,7 @@ function render() {
 
     box.className = html ? '' : 'empty';
 
-    // menghitung total
+    // menampilkan total harga
     document.getElementById('cartTotal').textContent = fmt(total);
 
     // memasukkan data keranjang ke form pembayaran
@@ -415,7 +443,7 @@ function render() {
     // menyimpan setiap perubahan keranjang
     saveCart();
 
-    // memeriksa kelengkapan varian ayam
+    // memeriksa apakah varian ayam sudah dipilih
     document.getElementById('checkoutBtn').disabled =
         !total ||
         Object.values(cart).some(x =>
@@ -427,60 +455,63 @@ function render() {
 
 }
 
-
-// MEMILIH VARIAN AYAM
+// memilih varian dada atau paha
 function setVariant(id, v) {
 
     if (cart[id]) {
         cart[id].variant = v;
     }
 
+    // memperbarui tampilan keranjang
     render();
 
 }
 
-
-// MENAMBAH / MENGURANGI JUMLAH
+// menambah atau mengurangi jumlah menu
 function qty(id, n) {
 
     if (!cart[id]) return;
 
     cart[id].qty += n;
 
+    // menghapus menu jika jumlahnya kurang dari satu
     if (cart[id].qty < 1) {
         delete cart[id];
     }
 
+    // memperbarui tampilan keranjang
     render();
 
 }
 
-
-// MENGHAPUS MENU DARI KERANJANG
+// menghapus menu dari keranjang
 function removeItem(id) {
 
     delete cart[id];
 
+    // memperbarui tampilan keranjang
     render();
 
 }
 
-
-// MENAMBAHKAN MENU KE KERANJANG
+// menambahkan menu ke keranjang saat tombol tambah diklik
 document.querySelectorAll('.add-to-cart').forEach(b => {
 
     b.addEventListener('click', () => {
 
+        // mengambil data menu dari atribut tombol
         let id = +b.dataset.id;
         let name = b.dataset.name;
         let price = +b.dataset.price;
 
+        // menambah jumlah jika menu sudah ada di keranjang
         if (cart[id]) {
 
             cart[id].qty++;
 
         } else {
 
+            // membuat data baru jika menu belum ada
             cart[id] = {
                 id: id,
                 name: name,
@@ -490,40 +521,95 @@ document.querySelectorAll('.add-to-cart').forEach(b => {
 
         }
 
+        // memperbarui tampilan keranjang
         render();
 
     });
 
 });
 
-
-// MENAMPILKAN KERANJANG SAAT HALAMAN DIBUKA
+// menampilkan keranjang saat halaman pertama kali dibuka
 render();
 
-// JENIS PESANAN
+// mengatur tampilan berdasarkan jenis pesanan
 const jenisPesanan = document.querySelectorAll('input[name="jenis_pesanan"]');
 const fieldMeja = document.querySelector('.field-meja');
 const fieldPelanggan = document.querySelector('.field-pelanggan');
 const inputMeja = document.querySelector('input[name="nomor_meja"]');
 const inputPelanggan = document.querySelector('input[name="nama_pelanggan"]');
 
+// mengambil data jenis pesanan yang pernah disimpan
+let orderInfo = {};
+
+try {
+
+    orderInfo = JSON.parse(
+        localStorage.getItem(ORDER_KEY) || '{}'
+    );
+
+    if (!orderInfo || typeof orderInfo !== 'object') {
+        orderInfo = {};
+    }
+
+} catch (error) {
+
+    orderInfo = {};
+
+}
+
+// mengembalikan pilihan jenis pesanan sebelumnya
+jenisPesanan.forEach(radio => {
+
+    if (radio.value === orderInfo.jenis_pesanan) {
+        radio.checked = true;
+    }
+
+});
+
+// mengembalikan nomor meja dan nama pelanggan
+inputMeja.value = orderInfo.nomor_meja || '';
+inputPelanggan.value = orderInfo.nama_pelanggan || '';
+
+// menyimpan pilihan jenis dan informasi pesanan
+function simpanInfoPesanan() {
+
+    const pilihan = document.querySelector(
+        'input[name="jenis_pesanan"]:checked'
+    );
+
+    localStorage.setItem(
+        ORDER_KEY,
+        JSON.stringify({
+            jenis_pesanan: pilihan ? pilihan.value : '',
+            nomor_meja: inputMeja.value,
+            nama_pelanggan: inputPelanggan.value
+        })
+    );
+
+}
+
+// mengatur input yang harus diisi berdasarkan jenis pesanan
 function aturJenisPesanan() {
 
     const pilihan = document.querySelector('input[name="jenis_pesanan"]:checked').value;
 
     if (pilihan === 'Makan di Tempat') {
 
+        // menampilkan nomor meja dan menyembunyikan nama pelanggan
         fieldMeja.hidden = false;
         fieldPelanggan.hidden = true;
 
+        // nomor meja wajib diisi
         inputMeja.required = true;
         inputPelanggan.required = false;
 
     } else {
 
+        // menampilkan nama pelanggan dan menyembunyikan nomor meja
         fieldMeja.hidden = true;
         fieldPelanggan.hidden = false;
 
+        // nama pelanggan wajib diisi
         inputMeja.required = false;
         inputPelanggan.required = true;
 
@@ -531,12 +617,30 @@ function aturJenisPesanan() {
 
 }
 
+// menjalankan pengaturan saat jenis pesanan berubah
 jenisPesanan.forEach(radio => {
-    radio.addEventListener('change', aturJenisPesanan);
+
+    radio.addEventListener('change', () => {
+
+        aturJenisPesanan();
+        simpanInfoPesanan();
+
+    });
+
 });
 
+// menyimpan perubahan nomor meja
+inputMeja.addEventListener('input', simpanInfoPesanan);
+
+// menyimpan perubahan nama pelanggan
+inputPelanggan.addEventListener('input', simpanInfoPesanan);
+
+// mengatur tampilan sesuai pilihan yang tersimpan
 aturJenisPesanan();
 
 </script>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php
+// memanggil bagian footer
+require __DIR__ . '/../includes/footer.php';
+?>

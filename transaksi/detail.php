@@ -1,8 +1,11 @@
+
 <?php
 
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+// cek apakah pengguna sudah login
 require_login();
 
 // mengambil ID transaksi
@@ -22,6 +25,7 @@ $st->execute([$id]);
 
 $t = $st->fetch();
 
+// kembali ke riwayat jika transaksi tidak ditemukan
 if (!$t) {
     redirect('transaksi/riwayat.php');
 }
@@ -40,12 +44,15 @@ $d->execute([$id]);
 
 $items = $d->fetchAll();
 
+// mengatur judul halaman
 $pageTitle = 'Detail Transaksi';
 
+// memanggil bagian header
 require __DIR__ . '/../includes/header.php';
 
 ?>
 
+<!-- menampilkan judul halaman dan tombol kembali -->
 <div class="page-heading">
 
     <h1>Detail Transaksi</h1>
@@ -56,6 +63,7 @@ require __DIR__ . '/../includes/header.php';
 
 </div>
 
+<!-- menampilkan informasi transaksi -->
 <div class="panel">
 
     <div class="row mb-3">
@@ -92,6 +100,7 @@ require __DIR__ . '/../includes/header.php';
 
     </div>
 
+    <!-- menampilkan daftar menu yang dibeli -->
     <div class="table-responsive">
 
         <table class="table">
@@ -142,16 +151,19 @@ require __DIR__ . '/../includes/header.php';
 
     </div>
 
+    <!-- menampilkan total harga transaksi -->
     <h4 class="text-end text-success fw-bold">
         Total: <?= rupiah($t['total_harga']) ?>
     </h4>
 
+    <!-- menampilkan uang diterima dan kembalian -->
     <p class="text-end">
         Diterima: <?= rupiah($t['uang_diterima']) ?>
         |
         Kembalian: <?= rupiah($t['kembalian']) ?>
     </p>
 
+    <!-- tombol untuk mencetak nota -->
     <a
         class="btn-green"
         href="struk.php?id=<?= $id ?>"
@@ -162,4 +174,5 @@ require __DIR__ . '/../includes/header.php';
 
 </div>
 
+<!-- memanggil bagian footer -->
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -2,13 +2,13 @@
 
 require_once __DIR__ . '/../includes/functions.php';
 
-// Hapus seluruh data session
+// menghapus seluruh data session
 $_SESSION = [];
 
-// Hancurkan session
+// menghancurkan session
 session_destroy();
 
-// Kembali ke halaman login
+// kembali ke halaman login
 header('Location: login.php');
 exit;
 

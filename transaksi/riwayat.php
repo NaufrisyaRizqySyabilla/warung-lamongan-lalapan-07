@@ -1,12 +1,17 @@
+
 <?php
 
+// memanggil koneksi database dan fungsi bantuan
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
+// cek apakah pengguna sudah login
 require_login();
 
+// mengatur judul halaman
 $pageTitle = 'Riwayat Transaksi';
 
+// mengambil kata kunci pencarian
 $q = trim($_GET['q'] ?? '');
 
 // pencarian berdasarkan kode, pengelola, pelanggan, atau tanggal
@@ -22,8 +27,10 @@ $st = $pdo->prepare("
     ORDER BY t.id_transaksi DESC
 ");
 
+// menambahkan tanda persen agar pencarian lebih fleksibel
 $like = "%$q%";
 
+// menjalankan pencarian berdasarkan kata kunci
 $st->execute([
     $like,
     $like,
@@ -31,12 +38,15 @@ $st->execute([
     $like
 ]);
 
+// mengambil semua data transaksi yang ditemukan
 $rows = $st->fetchAll();
 
+// memanggil bagian header
 require __DIR__ . '/../includes/header.php';
 
 ?>
 
+<!-- menampilkan judul halaman dan tombol buat pesanan -->
 <div class="page-heading">
     <div>
         <h1>Riwayat Transaksi</h1>
@@ -50,6 +60,7 @@ require __DIR__ . '/../includes/header.php';
     </a>
 </div>
 
+<!-- form untuk mencari transaksi -->
 <form class="row g-2 mb-3">
 
     <div class="col">
@@ -69,6 +80,7 @@ require __DIR__ . '/../includes/header.php';
 
 </form>
 
+<!-- menampilkan tabel riwayat transaksi -->
 <div class="panel">
     <div class="table-responsive">
 
@@ -90,6 +102,7 @@ require __DIR__ . '/../includes/header.php';
 
             <tbody>
 
+                <!-- menampilkan setiap data transaksi -->
                 <?php foreach ($rows as $i => $r): ?>
 
                     <tr>
@@ -124,6 +137,7 @@ require __DIR__ . '/../includes/header.php';
                         </td>
 
                         <td>
+                            <!-- tombol untuk melihat detail transaksi -->
                             <a
                                 class="btn btn-sm btn-soft"
                                 href="detail.php?id=<?= $r['id_transaksi'] ?>"
@@ -135,6 +149,7 @@ require __DIR__ . '/../includes/header.php';
 
                 <?php endforeach; ?>
 
+                <!-- menampilkan pesan jika transaksi tidak ditemukan -->
                 <?php if (!$rows): ?>
 
                     <tr>
@@ -152,4 +167,5 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
+<!-- memanggil bagian footer -->
 <?php require __DIR__ . '/../includes/footer.php'; ?>
